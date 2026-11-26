@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worklog Timer for Jira — Documentation | TheTechFreaks</title>
+<meta name="description" content="User guide for Worklog Timer for Jira by TheTechFreaks: start a timer on any issue, keep it running across refreshes and closed tabs, and log the time as a Jira worklog with a mandatory comment.">
+<style>
+:root{color-scheme:light;--ink:#172b4d;--muted:#44546f;--blue:#0c66e4;--line:#dfe1e6;--bg:#f7f8fa;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(120deg,#0747a6,#0c66e4);color:#fff;padding:48px 22px}
+.wrap{max-width:920px;margin:auto;padding:0 22px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:700;opacity:.85}
+h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.15;margin:.45rem 0}
+header p{max-width:680px;font-size:1.1rem;margin:12px 0 0}
+main{padding:28px 0 56px}
+nav,.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin:0 0 18px}
+nav h2,.card h2{margin-top:0}
+nav ul{display:flex;flex-wrap:wrap;gap:10px 22px;padding-left:20px;margin-bottom:0}
+a{color:var(--blue)}h2{font-size:1.45rem;margin-bottom:8px}h3{font-size:1.05rem;margin-bottom:4px}
+.note{border-left:4px solid var(--blue);padding:12px 16px;background:#e9f2ff;border-radius:4px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.9rem}
+code{background:#f1f2f4;padding:2px 5px;border-radius:4px}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:#fafbfc}
+.tablewrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">TheTechFreaks · App documentation</div>
+    <h1>Worklog Timer for Jira</h1>
+    <p>Start a timer on any Jira issue, close your laptop, come back tomorrow — the elapsed time is still right. Stop it, write what you did, and it becomes an ordinary Jira worklog.</p>
+  </div>
+</header>
+<main class="wrap">
+  <nav aria-label="On this page">
+    <h2>On this page</h2>
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#getting-started">Getting started</a></li>
+      <li><a href="#timer">Running a timer</a></li>
+      <li><a href="#logging">Logging the work</a></li>
+      <li><a href="#history">Totals and history</a></li>
+      <li><a href="#alerts">Long-timer alerts</a></li>
+      <li><a href="#settings">Your settings</a></li>
+      <li><a href="#admin">Administrator settings</a></li>
+      <li><a href="#permissions">Permissions &amp; data</a></li>
+      <li><a href="#troubleshooting">Troubleshooting</a></li>
+      <li><a href="#support">Support</a></li>
+      <li><a href="privacy-policy.html">Privacy policy</a></li>
+      <li><a href="terms-of-use.html">Terms of use</a></li>
+    </ul>
+  </nav>
+
+  <section class="card" id="overview">
+    <h2>Overview</h2>
+    <p>Worklog Timer is a stopwatch for Jira that produces real worklogs. The timer lives on the server, not in your browser tab, so nothing you do to the tab can corrupt it.</p>
+    <ul>
+      <li><strong>Survives everything</strong> — refresh the page, close the tab, shut the laptop, open a different issue. Elapsed time is computed from the stored start instant, never from a counter in the page.</li>
+      <li><strong>One timer per person</strong> — you always know what you are tracking. Starting a second timer tells you which issue the first one is on.</li>
+      <li><strong>Pause and resume</strong> — a pause banks the time so far; resuming carries on from there.</li>
+      <li><strong>A comment is required</strong> — the worklog cannot be saved blank, so your history is readable months later.</li>
+      <li><strong>Never double-logged</strong> — a double click, a dropped connection or a browser retry cannot create the same worklog twice.</li>
+      <li><strong>Long-timer alerts</strong> — an email if you leave a timer running past your threshold (8 hours by default).</li>
+    </ul>
+  </section>
+
+  <section class="card" id="getting-started">
+    <h2>Getting started</h2>
+    <p>The app appears in three places once installed:</p>
+    <div class="tablewrap">
+    <table>
+      <tr><th>Where</th><th>What it is for</th></tr>
+      <tr><td><strong>Worklog Timer</strong> panel on any issue</td><td>The quick path: start and stop a timer for the issue you are looking at.</td></tr>
+      <tr><td><strong>Apps → Worklog Timer</strong></td><td>The full page: timer, issue search, totals, worklog history and your settings.</td></tr>
+      <tr><td><strong>Jira settings → Apps → Worklog Timer</strong></td><td>Site-wide configuration, for Jira administrators only.</td></tr>
+    </table>
+    </div>
+    <p>You need Jira's <strong>Work on issues</strong> permission for the project to log time to it. The app checks this when you press Start, so you find out at the beginning rather than after an afternoon of tracking.</p>
+  </section>
+
+  <section class="card" id="timer">
+    <h2>Running a timer</h2>
+
+    <h3>Starting</h3>
+    <p>On an issue, open the <strong>Worklog Timer</strong> panel and press <strong>Start timer</strong>. From the full page, search for an issue by key or summary first — or pick one from <em>Quick pick</em>, which remembers the last ten issues you timed.</p>
+
+    <h3>While it runs</h3>
+    <p>The display shows <code>HH:MM:SS</code> and keeps counting past 24 hours (<code>27:14:32</code>). A <strong>● RUNNING</strong> badge sits beside it, and the colour escalates as the timer gets long: blue normally, amber within an hour of your threshold, red once past it.</p>
+    <p class="note"><strong>The clock is not the source of truth — the server is.</strong> The page re-reads the real elapsed time from Jira whenever you return to the tab, and once a minute while you watch it. If your computer sleeps for three hours, the timer does not "miss" them; it shows the correct total the moment you come back.</p>
+
+    <h3>Pause, resume, discard</h3>
+    <ul>
+      <li><strong>Pause</strong> banks the elapsed time and stops counting. <strong>Resume</strong> continues from the banked total.</li>
+      <li><strong>Discard</strong> throws the timer away without logging anything. It asks for confirmation first and cannot be undone.</li>
+    </ul>
+
+    <h3>If a timer is already running</h3>
+    <p>Starting a second timer is refused with a message naming the issue the first one is on, and offers to open that issue or stop the timer. This is deliberate: one timer per person means the number you see is always the whole picture.</p>
+    <p>If you prefer to switch issues quickly, turn off <strong>Allow only one timer</strong> in settings. You will then be offered <em>Discard it and start here</em> as an extra choice — it still asks, so a stray click cannot destroy tracked time.</p>
+  </section>
+
+  <section class="card" id="logging">
+    <h2>Logging the work</h2>
+    <p>Press <strong>Stop &amp; log</strong>. A dialog shows the issue, the duration, and the start and end times. Type what you worked on and press <strong>Save worklog</strong> (or <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Enter</kbd>).</p>
+    <ul>
+      <li><strong>The comment is mandatory.</strong> Save stays disabled while the box is empty, and the server rejects a blank comment independently of the page.</li>
+      <li><strong>The worklog is an ordinary Jira worklog.</strong> It appears on the issue's Work log tab with your name, duration and comment, and counts towards Jira's own time tracking. Edit or delete it in Jira.</li>
+      <li><strong>Nobody is emailed.</strong> Worklogs are created without notifying issue watchers.</li>
+      <li><strong>Only the timer is cleared on success.</strong> If Jira rejects the worklog, your timer is kept so the time is not lost — fix the problem and save again.</li>
+    </ul>
+    <p class="note"><strong>Jira cannot record less than one minute.</strong> A timer stopped after a few seconds is refused with an explanation, and the timer is kept.</p>
+  </section>
+
+  <section class="card" id="history">
+    <h2>Totals and history</h2>
+    <p><strong>Today's worklog</strong> shows three figures and a progress bar against your daily target:</p>
+    <div class="tablewrap">
+    <table>
+      <tr><th>Figure</th><th>Meaning</th></tr>
+      <tr><td><strong>Logged</strong></td><td>Time already saved to Jira worklogs in the period.</td></tr>
+      <tr><td><strong>Running</strong></td><td>Time on the timer right now — deliberately <em>not</em> counted as logged.</td></tr>
+      <tr><td><strong>Total tracked</strong></td><td>The two added together, so you can see where the day will land.</td></tr>
+    </table>
+    </div>
+    <p><strong>Recent worklogs</strong> lists your own entries with date, time, issue, duration and comment, filterable by <strong>Today</strong>, <strong>This week</strong> or <strong>This month</strong>. Weeks start on Monday, and all boundaries use your timezone.</p>
+    <p>Both come from Jira each time you open the app, so they always match what Jira says — including worklogs you created elsewhere.</p>
+  </section>
+
+  <section class="card" id="alerts">
+    <h2>Long-timer alerts</h2>
+    <p>Forgetting to stop a timer is the classic failure of any stopwatch. If one of your timers passes your threshold — <strong>8 hours</strong> unless changed — the app emails you once about it, with the issue, the start time and the current duration.</p>
+    <ul>
+      <li><strong>Once per timer.</strong> You will not be emailed every hour about the same timer.</li>
+      <li><strong>Only you.</strong> Alerts go to the timer's owner, never to managers or watchers.</li>
+      <li><strong>Paused timers are ignored</strong> — a paused timer accrues nothing, so it cannot cross the threshold.</li>
+      <li><strong>Optional daily reminder.</strong> Turn it on to be told once a day, at an hour you choose, that a timer is still running.</li>
+    </ul>
+    <p class="note"><strong>Expect up to an hour's delay.</strong> Alerts are driven by a scheduled job, and hourly is the shortest interval the Atlassian platform supports — so an alert arrives at the first hourly check after the threshold is crossed. The check is threshold-based rather than tick-based, so a timer that crosses 8 hours between runs is still caught. Treat alerts as a helpful nudge, not a guarantee.</p>
+  </section>
+
+  <section class="card" id="settings">
+    <h2>Your settings</h2>
+    <p><strong>Apps → Worklog Timer → Settings.</strong> Everything here is personal to you.</p>
+    <div class="tablewrap">
+    <table>
+      <tr><th>Setting</th><th>Default</th><th>What it does</th></tr>
+      <tr><td>Default worklog comment</td><td>empty</td><td>Pre-fills the Log work dialog. A comment is still required.</td></tr>
+      <tr><td>Long-timer alert</td><td>on</td><td>Email me once when a timer passes my threshold.</td></tr>
+      <tr><td>Alert threshold</td><td>8h</td><td>How long is too long. You may lower it, never raise it above the site limit.</td></tr>
+      <tr><td>Daily reminder</td><td>off</td><td>Once a day, at your chosen hour, if a timer is still running.</td></tr>
+      <tr><td>Time format</td><td>24-hour</td><td><code>14:30</code> or <code>2:30 PM</code>.</td></tr>
+      <tr><td>Timezone</td><td>from your Jira profile</td><td>Controls "today" boundaries and displayed clock times.</td></tr>
+      <tr><td>Notification email</td><td>your Jira account email</td><td>Only needed if your administrator uses an external email provider.</td></tr>
+      <tr><td>Daily target</td><td>8h</td><td>The target the progress bar measures against.</td></tr>
+      <tr><td>Allow only one timer</td><td>on</td><td>Off lets you confirm discarding a running timer to switch issues.</td></tr>
+    </table>
+    </div>
+    <p><strong>Send test alert</strong> emails you a sample alert immediately, so you can confirm delivery without waiting eight hours.</p>
+  </section>
+
+  <section class="card" id="admin">
+    <h2>Administrator settings</h2>
+    <p><strong>Jira settings → Apps → Worklog Timer.</strong> Visible to Jira administrators only — the app re-checks that permission on every read and write, so the menu placement is not the only thing protecting it.</p>
+    <div class="tablewrap">
+    <table>
+      <tr><th>Setting</th><th>Default</th><th>What it does</th></tr>
+      <tr><td>Alert threshold</td><td>8h</td><td>The site default, and the ceiling for everyone's personal threshold.</td></tr>
+      <tr><td>Notifications enabled</td><td>on</td><td>Master switch for alerts and reminders across the site.</td></tr>
+      <tr><td>Allow daily reminders</td><td>on</td><td>Users still opt in individually.</td></tr>
+      <tr><td>Email provider</td><td>Jira notifications</td><td>Jira sends the mail itself — no credentials, no data leaving Atlassian. SendGrid is available if you need mail outside Jira's notification system.</td></tr>
+      <tr><td>Default worklog visibility</td><td>All users</td><td>Optionally restrict new worklogs to a project role or group.</td></tr>
+      <tr><td>Retention</td><td>30 days</td><td>How long duplicate-protection records are kept before pruning.</td></tr>
+      <tr><td>Maximum running timers per user</td><td>1 (fixed)</td><td>Read-only. Storage holds one timer record per user, which is what makes duplicate and cross-user timers impossible.</td></tr>
+    </table>
+    </div>
+    <p><strong>Run monitor sweep now</strong> runs the alert check immediately and reports what it found, which is the quickest way to verify alerts end to end. The sweep is idempotent, so running it by hand cannot duplicate an email the schedule already sent.</p>
+    <p class="note"><strong>Using SendGrid.</strong> It needs your own SendGrid account: set the API key as an encrypted app variable and give a verified sender address. Alert emails — including the recipient's address — are then sent to SendGrid rather than handled inside Atlassian. See the <a href="privacy-policy.html#where">privacy policy</a> before enabling it.</p>
+  </section>
+
+  <section class="card" id="permissions">
+    <h2>Permissions &amp; data</h2>
+    <ul>
+      <li><strong>Acts as you.</strong> Reads and worklog writes use your own Jira permissions, so the app can never show you an issue you could not already see, or log work where you could not already log it.</li>
+      <li><strong>Writes exactly one thing.</strong> A worklog, when you save one. It never edits or deletes issues, worklogs or comments, and never transitions issues.</li>
+      <li><strong>What is stored.</strong> Your active timer, your settings, your last ten issues, short-lived duplicate-protection records, and the site configuration. Your worklog history is read from Jira each time and never copied.</li>
+      <li><strong>Private by key.</strong> Timers and settings are stored against your Atlassian account ID. One user cannot read or stop another user's timer.</li>
+      <li><strong>Access requested.</strong> <code>read:jira-user</code>, <code>read:jira-work</code>, <code>write:jira-work</code>, <code>send:notification:jira</code> and <code>storage:app</code>.</li>
+      <li><strong>Outbound access.</strong> None by default. The app declares access to <code>api.sendgrid.com</code> so administrators <em>can</em> choose SendGrid for email; with the default Jira provider no outbound request is made.</li>
+    </ul>
+    <p>Full detail is in the <a href="privacy-policy.html">privacy policy</a>; the commercial terms are in the <a href="terms-of-use.html">terms of use</a>.</p>
+  </section>
+
+  <section class="card" id="troubleshooting">
+    <h2>Troubleshooting</h2>
+
+    <h3>"You already have a running timer on ABC-123"</h3>
+    <p>Working as intended — one timer per person. Use <em>Open ABC-123</em> or <em>Stop timer</em> in the message. To switch issues without stopping, turn off <strong>Allow only one timer</strong> in settings.</p>
+
+    <h3>"You do not have permission to log work on ABC-123"</h3>
+    <p>Your Jira permission scheme does not grant <strong>Work on issues</strong> for that project. A Jira administrator has to grant it; the app cannot.</p>
+
+    <h3>"Issue ABC-123 is not available"</h3>
+    <p>The issue was deleted, moved somewhere you cannot see, or your access changed while the timer ran. The timer is kept so you can log the time against another issue.</p>
+
+    <h3>The worklog says a longer time than the dialog did</h3>
+    <p>The timer keeps running while the Log work dialog is open, and the saved duration is measured at the moment you press Save. If you leave the dialog open for a while, expect the saved value to be larger than the preview.</p>
+
+    <h3>"Jira cannot record less than one minute"</h3>
+    <p>Jira itself will not store a worklog under a minute. Let the timer run a little longer, or discard it.</p>
+
+    <h3>No alert email arrived</h3>
+    <p>Check, in order: notifications enabled site-wide; the alert enabled in your own settings; the timer genuinely past the threshold; and that an alert was not already sent for that timer. Remember the schedule is hourly. <strong>Send test alert</strong> in settings isolates delivery from timing.</p>
+
+    <h3>The timer shows 00:00:00 after a refresh</h3>
+    <p>That means no timer is stored, not that one was lost — elapsed time is always recomputed from the stored start instant. If you expected a timer, it was saved or discarded already; check <strong>Recent worklogs</strong>.</p>
+
+    <h3>Today's total looks low</h3>
+    <p>Running time is shown separately and is not counted as logged until you save it. Check the <strong>Running</strong> figure beside <strong>Logged</strong>.</p>
+  </section>
+
+  <section class="card" id="support">
+    <h2>Support</h2>
+    <p>For help with Worklog Timer, use the support contact shown on the app's <a href="https://marketplace.atlassian.com/">Atlassian Marketplace</a> listing.</p>
+    <p>When reporting a problem, please include: what you were doing (which issue, whether the timer was running or paused, how long for), what you expected versus what you saw, and the app version. Screenshots help.</p>
+    <p class="note"><strong>Please do not send</strong> passwords, API tokens, or worklog contents that are confidential. A description of the problem is enough to begin.</p>
+  </section>
+
+  <footer>
+    <div class="wrap" style="padding:0">
+      <strong>TheTechFreaks</strong> · Worklog Timer for Jira documentation · <a href="privacy-policy.html">Privacy policy</a> · <a href="terms-of-use.html">Terms of use</a>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

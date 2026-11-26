@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Worklog Timer for Jira | TheTechFreaks</title>
+<meta name="description" content="Privacy policy for the Worklog Timer for Jira app by TheTechFreaks: what it accesses, what it stores, how alert emails are sent, and where data is processed.">
+<style>
+:root{color-scheme:light;--ink:#172b4d;--muted:#44546f;--blue:#0c66e4;--line:#dfe1e6;--bg:#f7f8fa;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(120deg,#0747a6,#0c66e4);color:#fff;padding:48px 22px}
+.wrap{max-width:920px;margin:auto;padding:0 22px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:700;opacity:.85}
+h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.15;margin:.45rem 0}
+header p{max-width:680px;font-size:1.1rem;margin:12px 0 0}
+main{padding:28px 0 56px}
+nav,.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin:0 0 18px}
+nav h2,.card h2{margin-top:0}
+nav ul{display:flex;flex-wrap:wrap;gap:10px 22px;padding-left:20px;margin-bottom:0}
+a{color:var(--blue)}h2{font-size:1.45rem;margin-bottom:8px}h3{font-size:1.05rem;margin-bottom:4px}
+.note{border-left:4px solid var(--blue);padding:12px 16px;background:#e9f2ff;border-radius:4px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.9rem}
+code{background:#f1f2f4;padding:2px 5px;border-radius:4px}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:#fafbfc}
+.tablewrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">TheTechFreaks · Worklog Timer for Jira</div>
+    <h1>Privacy Policy</h1>
+    <p>What the app accesses, what it stores, how alert emails are sent, and where your data is processed.</p>
+  </div>
+</header>
+<main class="wrap">
+
+  <nav aria-label="On this page">
+    <h2>On this page</h2>
+    <ul>
+      <li><a href="#scope">Scope</a></li>
+      <li><a href="#access">What the app accesses</a></li>
+      <li><a href="#writes">What the app writes</a></li>
+      <li><a href="#stores">What the app stores</a></li>
+      <li><a href="#where">Where data is processed</a></li>
+      <li><a href="#email">Alert emails</a></li>
+      <li><a href="#logs">Diagnostic logs</a></li>
+      <li><a href="#retention">Retention and deletion</a></li>
+      <li><a href="#third-parties">Third parties</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="card" id="scope">
+    <h2>Scope</h2>
+    <p>This policy covers the <strong>Worklog Timer for Jira</strong> app published by TheTechFreaks on the Atlassian Marketplace. It does not cover Atlassian's own handling of your Jira data, which is governed by the <a href="https://www.atlassian.com/legal/privacy-policy">Atlassian Privacy Policy</a>.</p>
+    <p>The app is a <strong>Forge</strong> app and runs on Atlassian's infrastructure. TheTechFreaks operates no servers of its own for this app.</p>
+    <p>Last updated: 25 November 2026.</p>
+  </section>
+
+  <section class="card" id="access">
+    <h2>What the app accesses</h2>
+    <p>The app requests five permissions:</p>
+    <div class="tablewrap">
+    <table>
+      <tr><th>Permission</th><th>Why</th></tr>
+      <tr><td><code>read:jira-user</code></td><td>Identify the signed-in user and read their timezone, so every timer belongs to its owner and times display correctly. Also used to check whether you may log work on an issue, and whether you are a Jira administrator.</td></tr>
+      <tr><td><code>read:jira-work</code></td><td>Read issues, run issue searches, and read existing worklogs to show your worklog history and daily totals.</td></tr>
+      <tr><td><code>write:jira-work</code></td><td><strong>Create a worklog on a Jira issue</strong> when you stop a timer and save it.</td></tr>
+      <tr><td><code>send:notification:jira</code></td><td>Ask Jira to email you when one of your timers has been running past your alert threshold.</td></tr>
+      <tr><td><code>storage:app</code></td><td>Store your running timer, your settings, and the records that prevent duplicate worklogs.</td></tr>
+    </table>
+    </div>
+    <p class="note"><strong>The app reads and writes Jira as you, not as itself.</strong> Every request made on your behalf uses your own Jira permissions, so the app can never show you an issue or worklog you could not already see, and can never log work where you could not already log it yourself. Installing the app grants it no visibility beyond that.</p>
+    <p>One exception, by necessity: the scheduled job that sends long-timer alerts runs with no signed-in user, so it reads the issue and the timer owner's profile <em>as the app</em>. It uses this only to compose the alert — the issue key, the issue summary, and the recipient's account.</p>
+  </section>
+
+  <section class="card" id="writes">
+    <h2>What the app writes</h2>
+    <p>Unlike a reporting app, Worklog Timer <strong>changes your Jira data</strong>. It does exactly one kind of write:</p>
+    <ul>
+      <li><strong>Creating a worklog</strong> on the issue you timed, when you press <em>Save worklog</em>. The worklog records the elapsed time, the start time, and the comment you typed.</li>
+    </ul>
+    <p>It never edits or deletes issues, never edits or deletes worklogs (including its own), never transitions issues, and never posts issue comments. A worklog it created is an ordinary Jira worklog from that moment on: you edit or delete it in Jira, not here.</p>
+    <p>Worklogs are created with <code>notifyUsers=false</code>, so logging time does not email issue watchers.</p>
+  </section>
+
+  <section class="card" id="stores">
+    <h2>What the app stores</h2>
+    <p>Everything below lives in Atlassian-hosted Forge storage. Anything personal is keyed to your Atlassian account ID and is private to you.</p>
+
+    <h3>Your active timer</h3>
+    <p>One record per user, holding the issue ID, issue key and issue summary being timed, the status (running or paused), the instants it started and was last paused, the seconds banked before a pause, your timezone, and whether an alert has already been sent for it. It is deleted as soon as you save the worklog or discard the timer.</p>
+
+    <h3>Your settings</h3>
+    <p>Your alert threshold and whether alerts are on, daily reminder preference and hour, default worklog comment, preferred time format, timezone override, daily target, and — only if you enter one — an alternative notification email address.</p>
+
+    <h3>Your recent issues</h3>
+    <p>Up to ten recently timed issues (ID, key, summary and when you last used it), so you can start a timer again quickly.</p>
+
+    <h3>Duplicate-protection records</h3>
+    <p>A short-lived record per save attempt, so a double click, a dropped connection or a browser retry cannot create the same worklog twice. These are automatically pruned (30 days by default, set by your administrator).</p>
+
+    <h3>Site configuration</h3>
+    <p>One record per site, holding the options your Jira administrator sets: alert threshold, whether notifications are enabled, the chosen email provider, default worklog visibility, and the retention window.</p>
+
+    <p class="note"><strong>Your worklog history is never copied.</strong> The totals and the "Recent worklogs" table are fetched from Jira each time you open the app, rendered, and discarded. The app keeps no database of your work records.</p>
+  </section>
+
+  <section class="card" id="where">
+    <h2>Where data is processed</h2>
+    <p>By default, entirely within Atlassian. The app runs on Forge, stores its data in Forge storage, and sends its alert emails through Jira's own notification system. In that default configuration no data leaves the Atlassian environment your Jira site already runs in.</p>
+    <p class="note"><strong>There is one configurable exception.</strong> A Jira administrator may switch the app's email provider from Jira notifications to <strong>SendGrid</strong>. If they do, each alert email — its subject, its body (issue key, issue summary, start time and duration) and the recipient's email address — is sent to SendGrid for delivery. This is why the app declares outbound access to <code>api.sendgrid.com</code> in its manifest, and why it is <strong>not</strong> part of Atlassian's <em>Runs on Atlassian</em> programme.</p>
+    <p>SendGrid is off unless an administrator turns it on and supplies their own SendGrid credentials. You can see which provider is active on the app's admin page. With the default Jira provider, nothing is sent to SendGrid and no outbound request is ever made.</p>
+  </section>
+
+  <section class="card" id="email">
+    <h2>Alert emails</h2>
+    <p>If a timer of yours passes your alert threshold (8 hours unless you or your administrator change it), the app emails you once about that timer. An optional daily reminder can also tell you a timer is still running.</p>
+    <ul>
+      <li><strong>Recipients.</strong> Only the owner of the timer. The app does not email managers, watchers, or anyone else.</li>
+      <li><strong>Contents.</strong> The issue key, the issue summary, the start time, the elapsed duration, and a link to the issue. No worklog comments are included.</li>
+      <li><strong>Addressing.</strong> With the default Jira provider the app identifies you by Atlassian account ID and lets Jira resolve the address, so your email address is never handled by the app at all. Only the SendGrid provider needs an actual address.</li>
+      <li><strong>Turning it off.</strong> Clear the long-timer alert checkbox in the app's settings. An administrator can disable notifications for the whole site.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="logs">
+    <h2>Diagnostic logs</h2>
+    <p>Like any Forge app, Worklog Timer writes diagnostic messages to Atlassian's logging platform. These can be viewed by TheTechFreaks only if your site administrator has enabled log sharing for the app.</p>
+    <p>What may appear in those logs:</p>
+    <ul>
+      <li>Atlassian account IDs, issue keys and timer IDs, to correlate an action with the record it touched.</li>
+      <li>Durations, counts and timings — for example how many timers a scheduled sweep examined.</li>
+      <li>Error messages and stack traces when something fails.</li>
+    </ul>
+    <p>The logger deliberately redacts sensitive fields: <strong>worklog comments, email addresses, API keys and tokens are replaced with a placeholder before anything is written</strong>, recording only their length. Log retention is controlled by Atlassian, not by TheTechFreaks.</p>
+  </section>
+
+  <section class="card" id="retention">
+    <h2>Retention and deletion</h2>
+    <ul>
+      <li><strong>An active timer</strong> exists only while it runs. Saving the worklog or discarding the timer deletes the record immediately.</li>
+      <li><strong>Settings and recent issues</strong> persist until you change them or the app is uninstalled.</li>
+      <li><strong>Duplicate-protection records</strong> are pruned automatically after the retention window (30 days by default).</li>
+      <li><strong>Remove everything</strong> — uninstalling the app from your Jira site removes its Forge storage, including all users' timers, settings and preferences, in line with Atlassian's data deletion process.</li>
+    </ul>
+    <p class="note"><strong>Uninstalling does not remove worklogs.</strong> Worklogs the app created are ordinary Jira worklogs and stay in your Jira, where they belong — your time records are not lost when the app goes away. Delete them in Jira if you want them gone.</p>
+  </section>
+
+  <section class="card" id="third-parties">
+    <h2>Third parties</h2>
+    <p>The app uses no analytics, no advertising, no tracking pixels, and sets no cookies of its own.</p>
+    <p>Atlassian is the only processor involved by default, as the platform the app runs on and the system your Jira data already lives in. <strong>SendGrid (Twilio) becomes an additional processor only if your administrator enables it</strong> as the email provider, and only for the alert emails described above; in that case your organisation's own agreement with SendGrid applies, since the credentials are theirs.</p>
+  </section>
+
+  <section class="card" id="contact">
+    <h2>Contact</h2>
+    <p>For privacy questions about this app, use the support contact shown on its <a href="https://marketplace.atlassian.com/">Atlassian Marketplace listing</a>, which also reaches TheTechFreaks.</p>
+    <p>When reporting a problem through a public channel such as an issue tracker, please do not post credentials, personal data, or the contents of a worklog — describe the problem instead. If you need to raise a request concerning your own personal data and would rather it not be public, say so via the Marketplace support contact and it will be handled privately.</p>
+    <p>Because the app stores so little, and because your worklogs live in Jira rather than in the app, most data requests are best directed at your own Jira administrator.</p>
+  </section>
+
+  <section class="card">
+    <h2>Changes to this policy</h2>
+    <p>If the app's data handling changes — for example if it begins storing additional data, or gains another outbound destination — this policy will be updated before that version is released, and the "last updated" date above will change.</p>
+  </section>
+
+  <footer>
+    <div class="wrap" style="padding:0">
+      <strong>TheTechFreaks</strong> · <a href="./">Worklog Timer for Jira documentation</a> · <a href="terms-of-use.html">Terms of use</a>
+    </div>
+  </footer>
+</main>
+</body>
+</html>
