@@ -171,14 +171,13 @@ th{font-weight:600;background:#fafbfc}
       <tr><td>Alert threshold</td><td>8h</td><td>The site default, and the ceiling for everyone's personal threshold.</td></tr>
       <tr><td>Notifications enabled</td><td>on</td><td>Master switch for alerts and reminders across the site.</td></tr>
       <tr><td>Allow daily reminders</td><td>on</td><td>Users still opt in individually.</td></tr>
-      <tr><td>Email provider</td><td>Jira notifications</td><td>Jira sends the mail itself — no credentials, no data leaving Atlassian. SendGrid is available if you need mail outside Jira's notification system.</td></tr>
       <tr><td>Default worklog visibility</td><td>All users</td><td>Optionally restrict new worklogs to a project role or group.</td></tr>
       <tr><td>Retention</td><td>30 days</td><td>How long duplicate-protection records are kept before pruning.</td></tr>
       <tr><td>Maximum running timers per user</td><td>1 (fixed)</td><td>Read-only. Storage holds one timer record per user, which is what makes duplicate and cross-user timers impossible.</td></tr>
     </table>
     </div>
     <p><strong>Run monitor sweep now</strong> runs the alert check immediately and reports what it found, which is the quickest way to verify alerts end to end. The sweep is idempotent, so running it by hand cannot duplicate an email the schedule already sent.</p>
-    <p class="note"><strong>Using SendGrid.</strong> It needs your own SendGrid account: set the API key as an encrypted app variable and give a verified sender address. Alert emails — including the recipient's address — are then sent to SendGrid rather than handled inside Atlassian. See the <a href="privacy-policy.html#where">privacy policy</a> before enabling it.</p>
+    <p class="note"><strong>How alert email is sent.</strong> Jira composes and sends it from your own site's mail system, addressed by Atlassian account ID. There is nothing to configure: no credentials, no sender address, and no data leaving Atlassian.</p>
   </section>
 
   <section class="card" id="permissions">
@@ -189,7 +188,7 @@ th{font-weight:600;background:#fafbfc}
       <li><strong>What is stored.</strong> Your active timer, your settings, your last ten issues, short-lived duplicate-protection records, and the site configuration. Your worklog history is read from Jira each time and never copied.</li>
       <li><strong>Private by key.</strong> Timers and settings are stored against your Atlassian account ID. One user cannot read or stop another user's timer.</li>
       <li><strong>Access requested.</strong> <code>read:jira-user</code>, <code>read:jira-work</code>, <code>write:jira-work</code>, <code>send:notification:jira</code> and <code>storage:app</code>.</li>
-      <li><strong>Outbound access.</strong> None by default. The app declares access to <code>api.sendgrid.com</code> so administrators <em>can</em> choose SendGrid for email; with the default Jira provider no outbound request is made.</li>
+      <li><strong>Outbound access.</strong> None. The app declares no egress whatsoever &mdash; it talks only to Jira, through Forge.</li>
     </ul>
     <p>Full detail is in the <a href="privacy-policy.html">privacy policy</a>; the commercial terms are in the <a href="terms-of-use.html">terms of use</a>.</p>
   </section>
