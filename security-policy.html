@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security Policy — TheTechFreaks</title>
+<meta name="description" content="Security policy for TheTechFreaks Atlassian Marketplace apps: architecture, access control, encryption, secure development, dependency and vulnerability management, incident response, logging and data deletion.">
+<style>
+:root{color-scheme:light;--ink:#172b4d;--muted:#44546f;--blue:#0c66e4;--line:#dfe1e6;--bg:#f7f8fa;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(120deg,#0747a6,#0c66e4);color:#fff;padding:48px 22px}
+.wrap{max-width:920px;margin:auto;padding:0 22px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:700;opacity:.85}
+h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.15;margin:.45rem 0}
+header p{max-width:680px;font-size:1.1rem;margin:12px 0 0}
+main{padding:28px 0 56px}
+nav,.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin:0 0 18px}
+nav h2,.card h2{margin-top:0}
+nav ul{display:flex;flex-wrap:wrap;gap:10px 22px;padding-left:20px;margin-bottom:0}
+a{color:var(--blue)}h2{font-size:1.45rem;margin-bottom:8px}h3{font-size:1.05rem;margin-bottom:4px}
+.note{border-left:4px solid var(--blue);padding:12px 16px;background:#e9f2ff;border-radius:4px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.9rem}
+code{background:#f1f2f4;padding:2px 5px;border-radius:4px}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:#fafbfc}
+.tablewrap{overflow-x:auto}
+.applinks{display:flex;flex-wrap:wrap;gap:10px 18px;margin:10px 0 0;padding:0;list-style:none}
+.applinks a{font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">TheTechFreaks</div>
+    <h1>Security Policy</h1>
+    <p>How our Atlassian Marketplace apps are built, deployed and maintained, and how the data they touch is protected.</p>
+  </div>
+</header>
+<main class="wrap">
+
+  <nav aria-label="On this page">
+    <h2>On this page</h2>
+    <ul>
+      <li><a href="#scope">Scope and ownership</a></li>
+      <li><a href="#architecture">Architecture and data location</a></li>
+      <li><a href="#access">Access control</a></li>
+      <li><a href="#encryption">Encryption</a></li>
+      <li><a href="#secrets">Credentials and secrets</a></li>
+      <li><a href="#sdlc">Secure development</a></li>
+      <li><a href="#dependencies">Dependency management</a></li>
+      <li><a href="#vulnerabilities">Vulnerability management</a></li>
+      <li><a href="#disclosure">Reporting a vulnerability</a></li>
+      <li><a href="#incident">Incident response</a></li>
+      <li><a href="#logging">Logging and monitoring</a></li>
+      <li><a href="#retention">Data retention and deletion</a></li>
+      <li><a href="#subprocessors">Subprocessors</a></li>
+      <li><a href="#continuity">Continuity</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="card" id="scope">
+    <h2>Scope and ownership</h2>
+    <p>This policy applies to every app published by <strong>TheTechFreaks</strong> on the Atlassian Marketplace, and to the development and release process behind them.</p>
+    <p>It is a companion to our <a href="privacy-policy.html">Privacy Policy</a>, which covers what data is handled and why. This document covers how that data is protected.</p>
+    <p>TheTechFreaks is a small partner. Responsibility for security — design, review, release, vulnerability handling and incident response — rests with the app owner named under <a href="#contact">Contact</a>. There is no separate security team, and this policy does not pretend otherwise.</p>
+    <p>Last updated: 18 December 2026.</p>
+  </section>
+
+  <section class="card" id="architecture">
+    <h2>Architecture and data location</h2>
+    <p>Our apps are <strong>Atlassian Forge</strong> apps. They run on Atlassian's own infrastructure, inside the environment your Atlassian site already runs in. TheTechFreaks operates no servers, no databases and no hosting of its own for these apps.</p>
+    <p>The practical consequences are worth stating plainly:</p>
+    <ul>
+      <li><strong>Customer data does not leave Atlassian.</strong> Our app manifests declare <strong>no outbound network access</strong> (no <code>external.fetch</code> egress permissions). An app with no declared egress cannot make outbound calls — the platform blocks them. There is no setting an administrator or we could change to alter this.</li>
+      <li><strong>There is no copy of your data anywhere else.</strong> Application state is held in Atlassian-hosted Forge storage, scoped to the installing site.</li>
+      <li><strong>Data residency</strong> follows your Atlassian site. We neither choose nor influence the region your data is stored in.</li>
+    </ul>
+    <p class="note">Where an app qualifies, we target Atlassian's <strong>Runs on Atlassian</strong> programme, which requires that the app hold no egress and store data only in Forge storage. This is verified by Atlassian's own tooling, not self-asserted.</p>
+  </section>
+
+  <section class="card" id="access">
+    <h2>Access control</h2>
+    <h3>What the app can reach</h3>
+    <p>Apps request the <strong>minimum Forge scopes</strong> needed to function, and each scope is justified in that app's Marketplace listing and privacy policy. We do not request write scopes for features that only read.</p>
+    <p>Wherever a user is present, requests to Atlassian APIs are made <strong>as that user</strong>, under their own permissions. An app therefore cannot show a user an item they could not already see, nor write where they could not already write. Installing an app grants no visibility beyond the installing user's own rights.</p>
+    <p>Where a scheduled job runs with no signed-in user, it acts as the app, and we limit that path to the narrowest data needed for the job. Those paths are documented in the relevant app's privacy policy rather than left implicit.</p>
+    <h3>Who at TheTechFreaks can reach customer data</h3>
+    <p><strong>In the ordinary course, nobody.</strong> We have no administrative console, no support impersonation and no database access. We cannot read a customer's app data.</p>
+    <p>The sole exception is Forge application logs, and only where a site administrator has explicitly <strong>enabled log sharing</strong> for the app. That is a customer-controlled setting, off unless turned on. See <a href="#logging">Logging and monitoring</a>.</p>
+    <h3>Developer accounts</h3>
+    <p>Accounts that can publish or deploy — Atlassian Marketplace partner accounts, the Atlassian developer console, and the source repository — are protected with <strong>two-factor authentication</strong>. Publishing privileges are limited to the app owner.</p>
+  </section>
+
+  <section class="card" id="encryption">
+    <h2>Encryption</h2>
+    <p>Encryption is provided by the Atlassian Forge platform, not implemented by us:</p>
+    <ul>
+      <li><strong>In transit</strong> — all traffic between the browser, Forge and Atlassian APIs uses TLS. Our apps make no other network calls.</li>
+      <li><strong>At rest</strong> — Forge storage is encrypted at rest by Atlassian.</li>
+    </ul>
+    <p>We do not roll our own cryptography, and we do not store credentials, payment data or government identifiers of any kind.</p>
+  </section>
+
+  <section class="card" id="secrets">
+    <h2>Credentials and secrets</h2>
+    <ul>
+      <li>Our apps hold <strong>no third-party API keys, tokens or service credentials</strong>, because they integrate with no third-party services.</li>
+      <li>Deployment credentials live in encrypted CI secrets and in the developer's own environment. They are never committed to source control.</li>
+      <li>We never ask a customer for a password, API token or recovery code. Support requests should contain a description of the problem — see the note on our <a href="./">home page</a>.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="sdlc">
+    <h2>Secure development</h2>
+    <p>Every change passes an automated gate before it can be released. The same command runs locally and in CI, so it cannot be skipped by releasing from a developer machine:</p>
+    <ul>
+      <li><strong>Manifest validation</strong> — a custom check that the Forge manifest declares the expected scopes and modules, and no unexpected egress. A manifest that gains an outbound destination fails the build.</li>
+      <li><strong>Static type checking</strong> across the whole codebase.</li>
+      <li><strong>Automated tests</strong> — an extensive suite covering permissions, input validation, storage behaviour and scheduled jobs, including explicit tests asserting that no outbound network call is made.</li>
+      <li><strong><code>forge lint</code></strong> — Atlassian's own static analysis for Forge apps.</li>
+      <li><strong>Dependency audit</strong> — see below. The build fails on any known advisory.</li>
+    </ul>
+    <h3>Input handling</h3>
+    <p>All input arriving from the browser is validated server-side in the Forge resolver before use. Identifiers are checked against expected patterns, values used in Jira queries are escaped, numeric inputs are range-clamped, and idempotency keys are namespaced per user so one user cannot affect another's records. Client-side validation is treated as a convenience, never as a control.</p>
+    <p>User-supplied text is rendered as text, never as markup, so stored content cannot become script.</p>
+  </section>
+
+  <section class="card" id="dependencies">
+    <h2>Dependency management</h2>
+    <p>Third-party dependencies are the most common source of vulnerabilities in apps like ours, so they are managed deliberately rather than by occasional review:</p>
+    <ul>
+      <li><strong>Automated updates.</strong> Dependabot runs weekly against every dependency tree in the repository and opens pull requests for updates, grouped so related packages move together.</li>
+      <li><strong>A blocking audit.</strong> A dependency audit runs as part of the standard build and as a scheduled job. <strong>Any known advisory fails the build</strong>, including advisories in development-only dependencies, because the Atlassian Forge dependency scanner inspects the lockfile and does not distinguish the two.</li>
+      <li><strong>Lockfiles are committed</strong>, so the versions that are scanned are the versions that are built.</li>
+      <li><strong>Transitive pins.</strong> Where a vulnerable package is pulled in indirectly and no direct upgrade exists, we pin the resolution explicitly rather than wait for the intermediate package to catch up.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="vulnerabilities">
+    <h2>Vulnerability management</h2>
+    <p>Our apps are continuously scanned by <strong>Atlassian's EcoScanner platform</strong>, which raises findings against the published artifact. We monitor and act on those findings, and Atlassian's automated verification closes them once a fix is confirmed.</p>
+    <p>Our remediation targets, measured from the point a vulnerability becomes known to us:</p>
+    <div class="tablewrap">
+    <table>
+      <tr><th>Severity</th><th>Target</th></tr>
+      <tr><td>Critical</td><td>Fixed and released within <strong>7 days</strong></td></tr>
+      <tr><td>High</td><td>Fixed and released within <strong>30 days</strong></td></tr>
+      <tr><td>Medium and low</td><td>Fixed in the next scheduled release</td></tr>
+    </table>
+    </div>
+    <p>These targets are at least as strict as Atlassian's published Marketplace security bug fix policy. Where a finding does not apply to how the code is actually used, we record the justification against the finding rather than silently closing it.</p>
+    <p>Because our apps carry no egress and store no credentials, a dependency vulnerability generally cannot be reached by an attacker through our app. We still fix it: an unreachable vulnerability today becomes a reachable one after a refactor.</p>
+  </section>
+
+  <section class="card" id="disclosure">
+    <h2>Reporting a vulnerability</h2>
+    <p>If you believe you have found a security vulnerability in one of our apps, please report it to:</p>
+    <p><strong><a href="mailto:support@sportscentral.biz">support@sportscentral.biz</a></strong></p>
+    <p>What to expect:</p>
+    <ul>
+      <li>We aim to <strong>acknowledge your report within 2 business days</strong>.</li>
+      <li>We will tell you whether we can reproduce it, and what we intend to do.</li>
+      <li>We will keep you informed until it is resolved, and we are glad to credit you if you would like that.</li>
+    </ul>
+    <p class="note">Please report privately in the first instance, and give us a reasonable opportunity to fix the issue before disclosing it publicly. <strong>Do not include credentials, tokens or customer data in your report</strong> — a reproduction path is enough.</p>
+    <p>Vulnerabilities in the Atlassian platform itself should go to <a href="https://www.atlassian.com/trust/security/report-a-vulnerability">Atlassian's own vulnerability reporting process</a>.</p>
+  </section>
+
+  <section class="card" id="incident">
+    <h2>Incident response</h2>
+    <p>A security incident is any confirmed or suspected unauthorised access to customer data, or any defect that could lead to it. Our process:</p>
+    <ol>
+      <li><strong>Triage</strong> — confirm the report, establish severity, and determine whether customer data could have been affected.</li>
+      <li><strong>Contain</strong> — where a fix is not immediate, disable or restrict the affected capability.</li>
+      <li><strong>Remediate</strong> — develop and release a fix through the usual automated gate; a security fix does not bypass the test suite.</li>
+      <li><strong>Notify</strong> — where customer data was or may have been affected, notify affected customers and, where the Atlassian Marketplace requires it, file an incident report with Atlassian. We will not stay quiet about an incident that affected you.</li>
+      <li><strong>Review</strong> — identify the root cause and add a test or automated check that would have caught it.</li>
+    </ol>
+    <p>Because our apps run entirely on Forge, infrastructure-level incidents (platform availability, host compromise) fall to Atlassian and are handled under <a href="https://www.atlassian.com/trust/security/security-incident-management">Atlassian's incident management process</a>.</p>
+  </section>
+
+  <section class="card" id="logging">
+    <h2>Logging and monitoring</h2>
+    <p>Our apps write diagnostic logs to Atlassian's logging platform. These are visible to TheTechFreaks <strong>only where a site administrator has enabled log sharing</strong> for that app.</p>
+    <p>Logs are written with deliberate redaction. <strong>Worklog and issue comment text, email addresses, API keys and tokens are replaced with a placeholder before anything is written</strong>, recording only their length. What remains is the minimum needed to correlate an action with the record it touched: account identifiers, item keys, counts, durations, and error messages.</p>
+    <p>Log retention is controlled by Atlassian.</p>
+  </section>
+
+  <section class="card" id="retention">
+    <h2>Data retention and deletion</h2>
+    <ul>
+      <li><strong>Uninstalling removes app data.</strong> Removing an app from your site removes its Forge storage, in line with Atlassian's data deletion process.</li>
+      <li><strong>Short-lived records are pruned automatically</strong> on a schedule, so operational data does not accumulate indefinitely.</li>
+      <li><strong>Data written into your Atlassian products stays yours.</strong> Where an app creates ordinary Atlassian records on your behalf, those records remain in your site after the app is gone, where they belong.</li>
+    </ul>
+    <p>Per-app specifics are set out in each app's own privacy policy.</p>
+  </section>
+
+  <section class="card" id="subprocessors">
+    <h2>Subprocessors</h2>
+    <p><strong>Atlassian is the only processor involved in the operation of our apps.</strong> We use no analytics, no advertising, no error-reporting service, no CDN of our own and no third-party email provider. Our apps set no cookies of their own.</p>
+    <p>Should that ever change, this policy and the affected app's privacy policy will be updated <strong>before</strong> the version that changes it is released.</p>
+  </section>
+
+  <section class="card" id="continuity">
+    <h2>Continuity</h2>
+    <p>Application availability is a property of the Atlassian Forge platform and is covered by Atlassian's own operational commitments. We hold no infrastructure that could independently fail.</p>
+    <p>Our source code is held in version control with full history, so any released version can be rebuilt and redeployed from source.</p>
+  </section>
+
+  <section class="card" id="contact">
+    <h2>Contact</h2>
+    <p>Security questions, vulnerability reports and compliance queries: <strong><a href="mailto:support@sportscentral.biz">support@sportscentral.biz</a></strong>.</p>
+    <p>For general support, use the support contact shown on the relevant app's <a href="https://marketplace.atlassian.com/">Atlassian Marketplace listing</a>.</p>
+  </section>
+
+  <section class="card">
+    <h2>Changes to this policy</h2>
+    <p>This policy is reviewed when our apps change in a way that affects security, and at least annually. The "last updated" date above reflects the most recent change.</p>
+  </section>
+
+  <footer>
+    <div class="wrap" style="padding:0">
+      <strong>TheTechFreaks</strong> · <a href="./">Home</a> · <a href="privacy-policy.html">Privacy policy</a>
+    </div>
+  </footer>
+</main>
+</body>
+</html>
